@@ -1,6 +1,6 @@
 import type { Sponsor } from "@/types/content";
 
-export const SPONSOR_FORM_URL = "https://forms.gle/innerve11-sponsor";
+export const SPONSOR_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfcfUg7pBqHKxIFlCvkKYsh0H77j8UDJocZrJz6I0jM3i_ZqQ/viewform?usp=publish-editor";
 
 export const SPONSORS: Sponsor[] = [
   { tier: "Title Sponsor", name: "Keychain", logo: "keyChainLogo.svg", url: "https://www.keychain.com/", size: "xl" },
