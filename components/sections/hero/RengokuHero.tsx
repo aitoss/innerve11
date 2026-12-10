@@ -391,7 +391,6 @@ export default function RengokuHero() {
       <MenuModal
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
-        brochureUrl="https://drive.google.com/file/d/1kcBuw6igb2xDGS1xgk9HivU-EvKXRS6D/view"
       />
     </section>
   );
