@@ -365,10 +365,10 @@ export default function RengokuHero() {
           </div>
           <div className="rz-cornerR re-label flex items-start gap-4 max-[430px]:gap-2 text-right">
             <Slide className="rz-badgeBox">
-              {/* official MLH 2027 Hackathon Season Member Event Badge, red variant, MLH's own published asset */}
+              {/* official MLH 2027 Hackathon Season Member Event Badge, white variant, MLH's own published asset */}
               <img
                 className="rz-badge"
-                src="https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-red.svg"
+                src="https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-white.svg"
                 alt="Major League Hacking 2027 Hackathon Season"
                 width={393}
                 height={688}
