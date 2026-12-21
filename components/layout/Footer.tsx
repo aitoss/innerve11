@@ -26,6 +26,14 @@ export default function Footer() {
           <a href="#prizes" data-scroll className="py-1 hover:text-red">Prizes</a>
           <a href="#castle" data-scroll className="py-1 hover:text-red">Timeline</a>
           <a href="#faq" data-scroll className="py-1 hover:text-red">FAQ</a>
+          <a
+            href="https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-1 hover:text-red"
+          >
+            Code of Conduct
+          </a>
         </nav>
       </div>
       <div className="foot__col">

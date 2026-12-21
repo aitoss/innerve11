@@ -62,6 +62,18 @@
     letter-spacing: 0.06em !important;
   }
 }
+/* flame seal: crimson disc beside the corner dates, flame knocked out in the page cream */
+.rz-sealBox {
+  --seal: clamp(28px, 2.8vw, 40px);
+  flex: none;
+  width: var(--seal);
+  height: var(--seal);
+}
+.rz-seal {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .flame-band { top: var(--bandTop); }
 .flame-headPos { top: var(--headTop); }
 .flame-ctaPos { top: var(--ctaTop); }
