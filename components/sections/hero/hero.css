@@ -53,8 +53,19 @@
     font-size: clamp(9px, 2.5vw, 11px) !important;
   }
 
+  /* top row: badge stays in the right cluster without squeezing the corner text */
+  .rz-badgeBox {
+    margin-right: 0;
+  }
+
 }
 
+/* ---- narrow phones ≤ 360px: the corner ribbon needs the top of the headline kept clear ---- */
+@media (max-width: 360px) {
+  .rz-badgeBox {
+    --badge: 36px;
+  }
+}
 /* ---- very narrow phones ≤ 320px: keep corner text in 2 lines ---- */
 @media (max-width: 320px) {
   .rz-labels {
@@ -62,14 +73,17 @@
     letter-spacing: 0.06em !important;
   }
 }
-/* flame seal: crimson disc beside the corner dates, flame knocked out in the page cream */
-.rz-sealBox {
-  --seal: clamp(28px, 2.8vw, 40px);
+/* MLH member-event badge in the hero's top row, left of the INNERVE block: the slot
+   height sets the size, width follows the badge's own ratio (392.79 x 688) so it never distorts */
+.rz-badgeBox {
+  --badge: clamp(44px, 4.4vw, 56px);
+  --badgeRatio: 0.5709;
   flex: none;
-  width: var(--seal);
-  height: var(--seal);
+  width: calc(var(--badge) * var(--badgeRatio));
+  height: var(--badge);
+  margin-right: 6px; /* real breathing room from the INNERVE / OSS CLUB block */
 }
-.rz-seal {
+.rz-badge {
   display: block;
   width: 100%;
   height: auto;

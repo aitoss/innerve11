@@ -59,15 +59,6 @@ const SCRIBBLES = [
   "M760 -30C820 50 700 110 770 180S940 210 920 120S820 60 860 -30",
 ];
 
-/* flame seal (top-left corner mark): crimson disc, flame knocked out in the page cream.
-   Traced from the approved render; 100x100 box so it scales with the label block. */
-const SEAL_PATH =
-  "M50 0a50 50 0 1 1 0 100a50 50 0 1 1 0-100Z" +
-  "M51.4 28C53.6 33.5 57 37 60.2 40.6C62.8 43.8 63.9 47.4 63.6 51.2C63.2 59.4 57.2 66.4 49.6 66.4" +
-  "C42.2 66.4 35.7 60.4 35.7 53C35.7 47 37.1 41.4 39.4 37C39.9 35.9 40.7 35.5 41.4 36.3" +
-  "C42.2 37.5 43.1 40.2 43.9 42.6C44.6 44.9 45.4 46.4 46.3 45.6C47.7 44.2 48.6 40.6 49.4 36.6" +
-  "C49.9 34.2 50.7 31 51.4 28Z";
-
 /* screen-reader text + decoding visual twin */
 const Scramble = ({ text }: { text: string }) => (
   <>
@@ -363,27 +354,27 @@ export default function RengokuHero() {
         </div>
 
         {/* ---------- corner metadata ---------- */}
-        <div className="rz-labels pointer-events-none absolute inset-x-gut top-[clamp(18px,3svh,30px)] z-[7] flex items-start justify-between text-[clamp(10.5px,0.85vw,12.5px)] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-crimson">
-          <div className="rz-cornerL re-label flex items-center gap-[12px]">
-            <Slide className="rz-sealBox">
-              <svg className="rz-seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                <path fill="currentColor" fillRule="evenodd" d={SEAL_PATH} />
-              </svg>
+        <div className="rz-labels pointer-events-none absolute inset-x-gut top-[clamp(18px,3svh,30px)] max-[360px]:top-[10px] z-[7] flex items-start justify-between text-[clamp(10.5px,0.85vw,12.5px)] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-crimson">
+          <div className="rz-cornerL re-label">
+            <Slide>
+              <Scramble text={DATES} />
             </Slide>
-            <div>
-              <Slide>
-                <Scramble text={DATES} />
-              </Slide>
-              <Slide>
-                <Scramble text={START} />
-              </Slide>
-            </div>
+            <Slide>
+              <Scramble text={START} />
+            </Slide>
           </div>
-          <div className="rz-cornerR re-label flex items-center gap-4 text-right">
-            <div>
-              <Slide>{EVENT.name}</Slide>
-              <Slide>{EVENT.organiser}</Slide>
-            </div>
+          <div className="rz-cornerR re-label flex items-start gap-4 max-[430px]:gap-2 text-right">
+            <Slide className="rz-badgeBox">
+              {/* official MLH 2027 Hackathon Season Member Event Badge, red variant, MLH's own published asset */}
+              <img
+                className="rz-badge"
+                src="https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-red.svg"
+                alt="Major League Hacking 2027 Hackathon Season"
+                width={393}
+                height={688}
+                decoding="async"
+              />
+            </Slide>
             <Slide>
               <button
                 type="button"
