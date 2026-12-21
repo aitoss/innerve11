@@ -53,19 +53,11 @@
     font-size: clamp(9px, 2.5vw, 11px) !important;
   }
 
-  /* top row: badge stays in the right cluster without squeezing the corner text */
-  .rz-badgeBox {
-    margin-right: 0;
-  }
 
 }
 
 /* ---- narrow phones ≤ 360px: the corner ribbon needs the top of the headline kept clear ---- */
-@media (max-width: 360px) {
-  .rz-badgeBox {
-    --badge: 36px;
-  }
-}
+
 /* ---- very narrow phones ≤ 320px: keep corner text in 2 lines ---- */
 @media (max-width: 320px) {
   .rz-labels {
@@ -73,15 +65,31 @@
     letter-spacing: 0.06em !important;
   }
 }
-/* MLH member-event badge in the hero's top row, left of the INNERVE block: the slot
-   height sets the size, width follows the badge's own ratio (392.79 x 688) so it never distorts */
+/* MLH member-event badge: a ribbon hanging from the very top edge of the hero, left of
+   the menu button. Height sets the size (it is capped so the headline below stays clear);
+   width follows the badge's own 392.79 x 688 ratio, so it never distorts. */
 .rz-badgeBox {
-  --badge: clamp(44px, 4.4vw, 56px);
+  --badge: clamp(40px, 7.8svh, 96px);
   --badgeRatio: 0.5709;
+  --badgeDrop: clamp(18px, 3svh, 30px); /* the .rz-labels top offset, cancelled out below */
   flex: none;
   width: calc(var(--badge) * var(--badgeRatio));
   height: var(--badge);
-  margin-right: 6px; /* real breathing room from the INNERVE / OSS CLUB block */
+  margin-top: calc(-1 * var(--badgeDrop));
+  margin-right: 6px; /* breathing room from the menu button */
+}
+@media (max-width: 430px) {
+  /* phones: shorter ribbon, and a touch less gap to the menu button */
+  .rz-badgeBox {
+    --badge: clamp(36px, 7svh, 64px);
+    margin-right: 4px;
+  }
+}
+@media (max-width: 360px) {
+  /* the corner row lifts to 10px here (see .rz-labels), so the badge cancels 10px */
+  .rz-badgeBox {
+    --badgeDrop: 10px;
+  }
 }
 .rz-badge {
   display: block;
