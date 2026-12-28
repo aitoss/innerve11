@@ -35,7 +35,7 @@ export const faq: Record<FaqCategory, FaqItem[]> = {
     },
     {
       q: "Is there a minimum or maximum size for the team?",
-      a: "Teams can have 2-3 members.Solo enteries are not accepted.",
+      a: "Teams can have 2-4 members. Solo entries are not accepted.",
     },
     {
       q: "What are the dates of Phase 1 & 2?",
