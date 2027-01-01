@@ -17,9 +17,9 @@ export const EVENT = {
       text: "Registration closes on December 31, 2026, at 11:59 PM IST. Don't miss your chance.",
     },
     {
-      date: "08 Jan 2027",
+      date: "02 Jan 2027",
       title: "Shortlisted Teams Announced",
-      text: "Shortlisted teams will be announced on January 8, 2027. Check back to see if your team advances.",
+      text: "Shortlisted teams will be announced on January 2, 2027. Check back to see if your team advances.",
     },
     {
       date: "29 Jan 2027",
